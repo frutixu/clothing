@@ -1471,10 +1471,14 @@
     STATE.mobileView = view;
     const isList = view === "list";
     dom.workspace.classList.toggle("mobile-list-mode", isList);
-    dom.viewChartBtn.classList.toggle("active", !isList);
-    dom.viewChartBtn.setAttribute("aria-selected", String(!isList));
-    dom.viewListBtn.classList.toggle("active", isList);
-    dom.viewListBtn.setAttribute("aria-selected", String(isList));
+    if (dom.viewChartBtn) {
+      dom.viewChartBtn.classList.toggle("active", !isList);
+      dom.viewChartBtn.setAttribute("aria-selected", String(!isList));
+    }
+    if (dom.viewListBtn) {
+      dom.viewListBtn.classList.toggle("active", isList);
+      dom.viewListBtn.setAttribute("aria-selected", String(isList));
+    }
 
     if (!isList) {
       requestAnimationFrame(() => resizeCanvas());
@@ -1917,11 +1921,13 @@
     switchCategory(entry.catKey, entry.item.marque);
   }
 
-  dom.openSearchBtn.addEventListener("click", openSearch);
-  dom.closeSearchBtn.addEventListener("click", closeSearch);
-  dom.searchModal.addEventListener("click", e => {
-    if (e.target === dom.searchModal) closeSearch();
-  });
+  if (dom.openSearchBtn) dom.openSearchBtn.addEventListener("click", openSearch);
+  if (dom.closeSearchBtn) dom.closeSearchBtn.addEventListener("click", closeSearch);
+  if (dom.searchModal) {
+    dom.searchModal.addEventListener("click", e => {
+      if (e.target === dom.searchModal) closeSearch();
+    });
+  }
 
   // Grouped Category Directory Modal & Desktop Scroll Arrows
   if (dom.openCatMenuBtn) {
@@ -1992,8 +1998,8 @@
   dom.scaleLinearBtn.addEventListener("click", () => setScaleMode("linear"));
   dom.scaleLogBtn.addEventListener("click", () => setScaleMode("log"));
 
-  dom.viewChartBtn.addEventListener("click", () => setMobileView("chart"));
-  dom.viewListBtn.addEventListener("click", () => setMobileView("list"));
+  if (dom.viewChartBtn) dom.viewChartBtn.addEventListener("click", () => setMobileView("chart"));
+  if (dom.viewListBtn) dom.viewListBtn.addEventListener("click", () => setMobileView("list"));
 
   dom.zoomInBtn.addEventListener("click", () => animateCameraTo(STATE.targetZoom * 1.45));
   dom.zoomOutBtn.addEventListener("click", () => animateCameraTo(STATE.targetZoom / 1.45));
