@@ -1,6 +1,6 @@
 /* ==========================================================================
-   Audit Expert Prix / Qualité & Frontière d'Efficience — Base de données v3.1
-   18 catégories • 280 évaluations de marques
+   Audit Expert Prix / Qualité & Frontière d'Efficience — Base de données v3.2
+   19 catégories • 302 évaluations de marques
    ========================================================================== */
 
 window.CATEGORY_GROUPS = [
@@ -22,7 +22,7 @@ window.CATEGORY_GROUPS = [
   {
     id: "accessoires",
     label: "Souliers, Acc. & Maison",
-    keys: ["chaussures", "sneakers", "chaussettes", "echarpes", "lunettes", "valises", "bougies"]
+    keys: ["chaussures", "sneakers", "ceintures", "chaussettes", "echarpes", "lunettes", "valises", "bougies"]
   }
 ];
 
@@ -339,6 +339,36 @@ window.COMPARATOR_DATA = {
       { marque: "Common Projects Achilles", prix: 440, qualite: 7, origin: "Italie (Marches) • Margom", statut: "overpriced", detail: "Silhouette iconique au chaussant parfait, mais démontée par Rose Anvil : cuir nappa légèrement enduit et construction identique à des paires à 250 € (+180 € de prime statut)." },
       { marque: "Crown Northampton", prix: 480, qualite: 10, origin: "Northampton (UK) • Bottier main", statut: "optimal", detail: "Plafond absolu BIFL (Rose Anvil) : confection de bottier anglais (Overstone/Harlestone), semelle intérieure cuir végétal épais, contrefort cuir, ressemelage usine à vie." },
       { marque: "Maison Margiela Replica", prix: 590, qualite: 7, origin: "Italie • Veau souple + suède", statut: "overpriced", detail: "Design GAT mythique et cuir très doux dès le premier port, mais semelle fine qui s'use vite et coefficient luxe massif." }
+    ]
+  },
+
+  ceintures: {
+    label: "Ceintures en cuir",
+    shortLabel: "Ceintures",
+    group: "accessoires",
+    maxX: 840,
+    items: [
+      { marque: "H&M", prix: 15, qualite: 2, origin: "Fast-fashion • PU / Croûte refendue", statut: "overpriced", detail: "Cuir refendu ou synthétique collé sur carton : craquelle autour du trou d'ardillon et se délamine en quelques mois." },
+      { marque: "Zara", prix: 26, qualite: 3, origin: "Inditex • Croûte enduite / Zamak", statut: "overpriced", detail: "Présentation correcte en rayon mais cuir mince fortement pigmenté, tranches peintes qui s'écaillent et boucle légère." },
+      { marque: "Uniqlo", prix: 30, qualite: 6, origin: "Tannerie Volpi (IT) • Pleine fleur", statut: "optimal", detail: "Anomalie budget (r/BuyItForLife) : vrai cuir pleine fleur italien tanné végétal, mono-épaisseur sans carton. Tranches brutes simples mais imbattable sous 35 €." },
+      { marque: "Bexley", prix: 45, qualite: 5, origin: "Europe • Veau lisse doublé", statut: "standard", detail: "Honnête pour une première ceinture habillée assortie à ses souliers (surtout en lot), mais cuir plus sec et boucle basique face à Meermin/Hast." },
+      { marque: "Meermin", prix: 60, qualite: 7, origin: "Chine (cuirs UE) • Veau / Suède", statut: "optimal", detail: "Optimum habillé accessible : mêmes peausseries européennes (Annonay / Charles F. Stead) que leurs souliers, doublure cuir et coutures régulières." },
+      { marque: "Atelier Particulier", prix: 75, qualite: 8, origin: "France / IT • Pleine fleur végétal", statut: "optimal", detail: "Référence DNVB française : collet/croupon pleine fleur au tannage végétal, boucle en laiton massif et zéro marge intermédiaire." },
+      { marque: "Hast", prix: 75, qualite: 7, origin: "Italie / Espagne • Cuir lisse / tressé", statut: "standard", detail: "Cuirs européens propres et boucles discrètes bien proportionnées ; très cohérent pour un vestiaire formel ou casual-chic sans surcoût." },
+      { marque: "Octobre", prix: 85, qualite: 6, origin: "Europe • Cuir lisse / Suédé casual", statut: "standard", detail: "Style décontracté réussi et belles teintes marron/camel, mais épaisseur de cuir et tenue de boucle un cran sous Atelier Particulier ou Red Wing." },
+      { marque: "Red Wing", prix: 90, qualite: 9, origin: "USA • Cuir Pioneer 4 mm (SB Foot)", statut: "optimal", detail: "Quasi indestructible (BIFL workwear/jean) : sangle épaisse issue de leur propre tannerie SB Foot, bords brunis main et boucle laiton massif (trop rustique sur costume)." },
+      { marque: "Balibaris", prix: 95, qualite: 5, origin: "Europe • Cuir standard", statut: "overpriced", detail: "Tarif proche de Red Wing ou Laperruque pour un cuir plus fin, doublure collée moyenne et forte prime enseigne." },
+      { marque: "Laperruque", prix: 115, qualite: 9, origin: "France / Suède • Veau pleine fleur", statut: "optimal", detail: "Optimum polyvalent costume/jean (VGL) : veau pleine fleur tanné végétal, tranches peintes et cirées main à la cire d'abeille, boucle laiton fine." },
+      { marque: "Bleu de Chauffe", prix: 120, qualite: 9, origin: "Aveyron (FR) • Croupon végétal 4 mm", statut: "standard", detail: "Confection artisanale en Aveyron : cuir pleine fleur tanné végétal sans chrome très épais, boucle laiton ou manille, patine superbe sur 15+ ans." },
+      { marque: "Tanner Goods", prix: 135, qualite: 9, origin: "USA (Portland) • Bridle 10-11 oz", statut: "standard", detail: "Légende workwear américaine : cuir bridle pleine fleur épais, tranches polies main, vis Chicago pour changer la boucle ; increvable." },
+      { marque: "Carmina", prix: 145, qualite: 9, origin: "Espagne (Majorque) • Box-calf", statut: "optimal", detail: "Référence absolue pour assortir un richelieu habillé : box-calf premier choix, doublure veau pleine fleur cousue et finitions de bottier irréprochables." },
+      { marque: "Anderson's", prix: 155, qualite: 8, origin: "Italie (Parme) • Atelier familial", statut: "standard", detail: "Spécialiste historique de Parme (renommé pour ses tressées et suédées) : belle souplesse et régularité, tarif un peu monté en boutique." },
+      { marque: "Maison Boinet", prix: 165, qualite: 9, origin: "France (1858) • EPV Château-Renault", statut: "standard", detail: "Manufacture française Entreprise du Patrimoine Vivant (sous-traitant du luxe) : coupes nettes, belles peaux européennes et finitions sellier très élégantes." },
+      { marque: "Crockett & Jones", prix: 195, qualite: 9, origin: "Angleterre • Veau / Suède assorti", statut: "standard", aliases: "C&J Crockett Jones", detail: "Parfaite correspondance de teinte avec leurs souliers de Northampton, cuir de haute tenue et boucle laiton solide ; un peu chère face à Carmina." },
+      { marque: "Sympa Bonnard", prix: 210, qualite: 10, origin: "Suisse • Croupon chêne / Sellier main", statut: "optimal", detail: "Plafond artisanal puriste (VGL / Reddit) : cuir tanné lentement en fosse de chêne, filetage et astiquage des tranches main, couture sellier fil de lin poissé." },
+      { marque: "J.M. Weston", prix: 320, qualite: 9, origin: "France (Limoges) • Box-calf / Bastin", statut: "standard", aliases: "Weston JM Weston", detail: "Très belle maroquinerie française assortie aux 180/Golf avec cuir de tanneries françaises de premier plan, mais forte prime maison." },
+      { marque: "Celine", prix: 490, qualite: 6, origin: "Italie • Veau lisse + boucle Triomphe", statut: "overpriced", aliases: "Céline", detail: "Belle finition de surface et boucle Triomphe iconique, mais cuir fin doublé et construction mode vendue x4 pour la signature LVMH." },
+      { marque: "Hermès", prix: 780, qualite: 10, origin: "France • Box / Togo / Epsom sellier", statut: "overpriced", aliases: "Hermes", detail: "Finition sellier-maroquinier au sommet mondial (cuirs exceptionnels, tranches cirées à chaud, boucle H ou Étrivière), mais tarif luxe x3,5 face à un artisan sellier." }
     ]
   },
 
