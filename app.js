@@ -108,6 +108,7 @@
     deskPrevBtn: document.getElementById("deskPrevBtn"),
     deskNextBtn: document.getElementById("deskNextBtn"),
     deskBrand: document.getElementById("deskBrand"),
+    deskPriceLabel: document.getElementById("deskPriceLabel"),
     deskPrice: document.getElementById("deskPrice"),
     deskScore: document.getElementById("deskScore"),
     deskQualityBar: document.getElementById("deskQualityBar"),
@@ -198,8 +199,12 @@
     return a + (b - a) * t;
   }
 
-  function formatEuro(val) {
-    return `${Math.round(val).toLocaleString("fr-FR")} €`;
+  function getUnitSuffix(catKey = STATE.cat) {
+    return (DATA[catKey] && DATA[catKey].unitSuffix) || "€";
+  }
+
+  function formatEuro(val, catKey = STATE.cat) {
+    return `${Math.round(val).toLocaleString("fr-FR")} ${getUnitSuffix(catKey)}`;
   }
 
   // =========================================================================
@@ -722,8 +727,9 @@
 
     ctx.textAlign = "right";
     ctx.textBaseline = "bottom";
+    const baseAxisTitle = DATA[STATE.cat].xAxisTitle || "PRIX MOYEN (€)";
     ctx.fillText(
-      STATE.scaleBlend >= 0.5 ? "PRIX MOYEN (€ · ÉCHELLE LOG)" : "PRIX MOYEN (€)",
+      STATE.scaleBlend >= 0.5 ? `${baseAxisTitle} · LOG` : baseAxisTitle,
       padLeft + plotW,
       padTop - 6
     );
@@ -737,6 +743,7 @@
 
     const fontNormal = `600 ${isMobile ? 10.5 : 11.5}px Inter, -apple-system, sans-serif`;
     const fontSelected = `700 ${isMobile ? 11.5 : 12.5}px Inter, -apple-system, sans-serif`;
+    const unitSuffix = getUnitSuffix();
 
     const allVisibleNodes = [];
     items.forEach((item, idx) => {
@@ -753,7 +760,7 @@
 
       const selected = idx === selectedIdx;
       const hovered = idx === STATE.hoveredIdx;
-      const labelText = selected ? `${item.marque} · ${item.prix}€` : item.marque;
+      const labelText = selected ? `${item.marque} · ${item.prix}${unitSuffix}` : item.marque;
 
       ctx.font = selected ? fontSelected : fontNormal;
       const measured = ctx.measureText(labelText).width;
@@ -930,7 +937,7 @@
       // Axis readout badges
       ctx.setLineDash([]);
       ctx.font = '600 10px "JetBrains Mono", monospace';
-      const priceLabel = hoveredNode.item.prix + "€";
+      const priceLabel = hoveredNode.item.prix + unitSuffix;
       const pw = ctx.measureText(priceLabel).width + 10;
       ctx.fillStyle = "#1c2230";
       ctx.strokeStyle = "rgba(245, 197, 66, 0.55)";
@@ -1272,6 +1279,9 @@
     // Desktop inspector card
     dom.deskCounter.textContent = counterText;
     dom.deskBrand.textContent = item.marque;
+    if (dom.deskPriceLabel) {
+      dom.deskPriceLabel.textContent = DATA[STATE.cat].priceKpiLabel || "Prix moyen";
+    }
     dom.deskPrice.textContent = formatEuro(item.prix);
     dom.deskScore.textContent = `${item.qualite}/10`;
     dom.deskOrigin.textContent = item.origin;
@@ -1906,7 +1916,7 @@
           <div class="search-res-origin">${escapeHtml(entry.item.origin)}</div>
         </div>
         <div class="rank-right">
-          <span class="rank-price">${formatEuro(entry.item.prix)}</span>
+          <span class="rank-price">${formatEuro(entry.item.prix, entry.catKey)}</span>
           <span class="rank-score ${entry.item.statut}">${entry.item.qualite}/10</span>
         </div>
       `;

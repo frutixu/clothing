@@ -1,6 +1,6 @@
 /* ==========================================================================
-   Audit Expert Prix / Qualité & Frontière d'Efficience — Base de données v3
-   17 catégories • 263 évaluations de marques
+   Audit Expert Prix / Qualité & Frontière d'Efficience — Base de données v3.1
+   18 catégories • 280 évaluations de marques
    ========================================================================== */
 
 window.CATEGORY_GROUPS = [
@@ -21,8 +21,8 @@ window.CATEGORY_GROUPS = [
   },
   {
     id: "accessoires",
-    label: "Souliers & Accessoires",
-    keys: ["chaussures", "sneakers", "chaussettes", "echarpes", "lunettes", "valises"]
+    label: "Souliers, Acc. & Maison",
+    keys: ["chaussures", "sneakers", "chaussettes", "echarpes", "lunettes", "valises", "bougies"]
   }
 ];
 
@@ -440,6 +440,36 @@ window.COMPARATOR_DATA = {
       { marque: "Tumi", prix: 820, qualite: 7, origin: "Samsonite • Nylon FXT", statut: "overpriced", detail: "Très robuste mais SAV et garantie nettement dégradés depuis le rachat par Samsonite." },
       { marque: "Rimowa Alu", prix: 1190, qualite: 8, origin: "LVMH • Aluminium (4,3 kg)", statut: "overpriced", detail: "Objet iconique et haute valeur de revente, mais lourd, non extensible et cabosse en soute." },
       { marque: "Globe-Trotter", prix: 1650, qualite: 6, origin: "Angleterre • Fibre vulcanisée", statut: "overpriced", detail: "Patrimoine artisanal magnifique, mais lourd et peu ergonomique pour le voyage aérien intensif." }
+    ]
+  },
+
+  bougies: {
+    label: "Bougies (€/kg)",
+    shortLabel: "Bougies",
+    group: "accessoires",
+    unitSuffix: "€/kg",
+    xAxisTitle: "PRIX AU KILO (€/KG)",
+    priceKpiLabel: "Prix au kilo",
+    maxX: 620,
+    items: [
+      { marque: "Zara Home XXL (2 kg)", prix: 35, qualite: 5, origin: "2 kg (70 €) • Multi-mèches végétale", statut: "optimal", aliases: "Zarahome", detail: "Imbattable au kilo (35 €/kg) et vrai objet déco, mais complexité olfactive et finesse de cire restant dans les standards Inditex." },
+      { marque: "Zara Home (620 g)", prix: 58, qualite: 5, origin: "620 g (36 €) • 3 mèches végétale", statut: "standard", aliases: "Zarahome", detail: "Le meilleur format courant chez Zara Home : 3 mèches qui évitent le tunneling et diffusent nettement mieux que le 200 g pour 35 % de moins au kilo." },
+      { marque: "Rituals XL (1 kg)", prix: 75, qualite: 7, origin: "1 kg (75 €) • 3 mèches, 70 % colza, ~70 h", statut: "optimal", detail: "Sweet-spot au kilo chez Rituals : 3 mèches qui parfument vite un grand séjour (Sakura, Precious Amber) pour moins cher au kilo que la Classique 290 g." },
+      { marque: "Rituals Classique (290 g)", prix: 86, qualite: 6, origin: "290 g (25 €) • 70 % colza, ~50 h", statut: "standard", detail: "Bon rapport prix/kg sous 90 €/kg : combustion régulière et bonne diffusion à chaud, mais accords spa un peu linéaires/sucrés." },
+      { marque: "Zara Home (200 g)", prix: 90, qualite: 4, origin: "200 g (18 €) • 1 mèche, ~35 h", statut: "overpriced", aliases: "Zarahome", detail: "Format d'accès agréable à froid (Dark Amber, Light Cotton), mais combustion rapide, tendance à creuser et projection faible en grand salon." },
+      { marque: "Rituals Private (360 g)", prix: 108, qualite: 7, origin: "360 g (39 €) • Colza, ~60 h", statut: "standard", detail: "Meilleur équilibre olfactif Rituals (Black Oudh, Savage Garden, Suede Vanilla) dans un verre cannelé propre, mais plus cher au kilo que la XL 1 kg." },
+      { marque: "Baobab Max 24 (2,2 kg)", prix: 120, qualite: 8, origin: "2,2 kg (265 €) • 5 mèches, paraffine, ~400 h", statut: "optimal", detail: "Tarif au kilo très compétitif pour du luxe décoratif (verre soufflé bouche Pologne, jusqu'à 400 h) ; exige des sessions longues (3-4 h) pour ne pas creuser." },
+      { marque: "P.F. Candle Large (354 g)", prix: 124, qualite: 8, origin: "354 g / 12.5 oz (44 €) • 100 % soja USA, 65 h", statut: "optimal", aliases: "PF Candle Co", detail: "Optimum cire propre naturelle (coulée main à Los Angeles, 100 % soja sans phtalates) : ~18 % moins cher au kilo que le format 204 g et meilleure diffusion." },
+      { marque: "Baobab Max 16 (1 kg)", prix: 145, qualite: 8, origin: "1 kg (145 €) • 4 mèches, paraffine, ~150 h", statut: "standard", detail: "Format emblématique Baobab : pièce décorative forte et diffusion puissante en grand volume, mais cire minérale (paraffine raffinée) moins noble que Trudon." },
+      { marque: "P.F. Candle (204 g)", prix: 152, qualite: 7, origin: "204 g / 7.2 oz (31 €) • 100 % soja, 45 h", statut: "standard", aliases: "PF Candle Co", detail: "Cire 100 % soja zéro suie et accords boisés naturels réussis (Teakwood & Tobacco), mais projection douce (bureau/chambre) et prix import UE élevé." },
+      { marque: "Baobab Max 10 (500 g)", prix: 190, qualite: 7, origin: "500 g (95 €) • 4 mèches, paraffine, ~60 h", statut: "overpriced", detail: "Joli verre soufflé mais 190 €/kg pour une base paraffine minérale et seulement ~60 h : quasi le prix/kg d'une Trudon Grande 2,8 kg." },
+      { marque: "Trudon Grande (2,8 kg)", prix: 200, qualite: 10, origin: "2,8 kg (560 €) • 5 mèches, 100 % végétale, >200 h", statut: "optimal", detail: "Révélation au kilo en haute cirerie (200 €/kg) : cire 100 % végétale sans suie (Normandie), verre soufflé Toscane et parfumerie de Grasse hors concours." },
+      { marque: "Diptyque XXL (1,5 kg)", prix: 227, qualite: 9, origin: "1,5 kg (340 €) • 5 mèches, grès émaillé, ~150 h", statut: "standard", aliases: "Dyptique", detail: "Format le plus rationnel chez Diptyque (-34 % au kilo vs 190 g) : pot en grès artisanal réutilisable et diffusion spectaculaire dedans/dehors." },
+      { marque: "Diptyque 3 Mèches (600 g)", prix: 317, qualite: 9, origin: "600 g (190 €) • 3 mèches, porcelaine, ~90 h", statut: "standard", aliases: "Dyptique", detail: "Combustion bien plus homogène et projection supérieure à la 190 g, mais tarif au kilo nettement au-dessus de la Diptyque 1,5 kg ou Trudon 2,8 kg." },
+      { marque: "Trudon Intermède (800 g)", prix: 331, qualite: 10, origin: "800 g (265 €) • 3 mèches, 100 % végétale, 115 h", statut: "standard", detail: "Diffusion magistrale (Ernesto, Abd el Kader, Gabriel) et combustion 100 % végétale irréprochable ; prix/kg proche de la 270 g." },
+      { marque: "Diptyque Classique (190 g)", prix: 342, qualite: 8, origin: "190 g (65 €) • Cire hybride, 1 mèche, ~55 h", statut: "overpriced", aliases: "Dyptique", detail: "Parfumerie parisienne iconique (Figuier, Baies, Feu de Bois), mais 342 €/kg pour une base majoritairement paraffine qui creuse vite sans entretien strict." },
+      { marque: "Trudon Classique (270 g)", prix: 352, qualite: 9, origin: "270 g (95 €) • 100 % végétale, verre Toscane, 60 h", statut: "standard", detail: "Plafond olfactif en format classique : cire 100 % végétale ultra-propre et complexité de haute parfumerie, mais prix/kg élevé sur le petit pot." },
+      { marque: "Diptyque Mini (70 g)", prix: 571, qualite: 7, origin: "70 g (40 €) • 1 mèche, ~20 h", statut: "overpriced", aliases: "Dyptique", detail: "Pire ratio au kilo (571 €/kg, presque 3× le prix/kg d'une Trudon 2,8 kg) : pertinent uniquement pour tester une senteur ou en voyage." }
     ]
   }
 };
