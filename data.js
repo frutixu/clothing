@@ -1,6 +1,6 @@
 /* ==========================================================================
    Audit Expert Prix / Qualité & Frontière d'Efficience — Base de données v3.2
-   19 catégories • 302 évaluations de marques
+   19 catégories • 303 évaluations de marques
    ========================================================================== */
 
 window.CATEGORY_GROUPS = [
@@ -252,6 +252,7 @@ window.COMPARATOR_DATA = {
       { marque: "Massimo Dutti", prix: 250, qualite: 5, origin: "Inditex • Drap ~500g + poly", statut: "overpriced", detail: "Look chic en magasin mais drap trop léger et doublures synthétiques peu durables." },
       { marque: "Octobre", prix: 360, qualite: 6, origin: "Europe • Drap laine 75-80 %", statut: "standard", detail: "Belles teintes et coupe moderne facile à porter, mais drap plus souple/léger que les spécialistes maritimes." },
       { marque: "Balibaris", prix: 395, qualite: 5, origin: "Europe • Mélange polyamide", statut: "overpriced", detail: "Tarif identique à Dalmard Marine ou Armor-Lux pour un drap nettement moins dense et sans savoir-faire maritime." },
+      { marque: "Suitsupply", prix: 399, qualite: 7, origin: "Chine • 100 % laine (Longda)", statut: "standard", detail: "Meilleur caban « tailleur » sous 400 € (nettement au-dessus de Balibaris/Octobre) : 100 % pure laine, patte tempête, épaules structurées et coupe citadine flatteuse. Mais drap chinois Longda plus urbain que le Melton marin 800-900g d'Armor-Lux Héritage/Le Glazik/Schott (version laine-cachemire italienne Botto Giuseppe à 549 €)." },
       { marque: "Schott NYC (740)", prix: 410, qualite: 8, origin: "USA • Melton 32 oz (80/20)", statut: "optimal", detail: "Légende utilitaire (US Navy) : blindage 32 oz (~900 g/m²) quasi indestructible et doublure matelassée très chaude. Coupe boxy et 20 % nylon mécanique." },
       { marque: "Armor-Lux (Héritage)", prix: 420, qualite: 8, origin: "Bretagne/UE • 100 % laine ~740g", statut: "optimal", detail: "Valeur sûre bretonne : privilégier impérativement la gamme « Héritage » 100 % laine (éviter les versions d'entrée en 70/30)." },
       { marque: "Le Glazik", prix: 435, qualite: 8, origin: "Quimper (FR) • Drap 800g", statut: "optimal", detail: "Maison bretonne historique (1928) saluée sur r/AchatPourLaVie : drap lourd 100 % laine ultra-serré, boutons ancre solides et coupe intemporelle." },
