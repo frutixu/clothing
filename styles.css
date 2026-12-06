@@ -249,11 +249,56 @@ input:focus-visible {
   color: var(--bg);
 }
 
-/* Category Tabs Row */
+/* Category Navigation Row (Pinned 17-cat directory button + Scrollable Tabs) */
+.category-nav-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 10px 9px;
+}
+
+.cat-menu-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 9px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  border: 1px solid var(--border-strong);
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: all var(--transition-fast);
+}
+
+.cat-menu-btn:hover {
+  background: var(--surface-3);
+  border-color: var(--gold-border);
+  color: var(--gold);
+}
+
+.cat-menu-label {
+  display: none;
+}
+
+.cat-menu-count {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--gold);
+  background: var(--gold-soft);
+  padding: 1px 6px;
+  border-radius: var(--radius-pill);
+}
+
 .category-bar-wrap {
   position: relative;
   display: flex;
   align-items: center;
+  flex: 1;
+  min-width: 0;
 }
 
 .category-bar-wrap::before,
@@ -262,7 +307,7 @@ input:focus-visible {
   position: absolute;
   top: 0;
   bottom: 0;
-  width: 24px;
+  width: 28px;
   pointer-events: none;
   z-index: 2;
   opacity: 0;
@@ -282,12 +327,46 @@ input:focus-visible {
 .category-bar-wrap.fade-left::before { opacity: 1; }
 .category-bar-wrap.fade-right::after { opacity: 1; }
 
+.tabs-scroll-arrow {
+  display: none;
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: rgba(21, 26, 36, 0.94);
+  border: 1px solid var(--border-strong);
+  color: var(--text);
+  align-items: center;
+  justify-content: center;
+  z-index: 4;
+  box-shadow: var(--shadow-sm);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--transition-fast), background var(--transition-fast);
+}
+
+.tabs-scroll-arrow.left { left: 2px; }
+.tabs-scroll-arrow.right { right: 2px; }
+
+.tabs-scroll-arrow:hover {
+  background: var(--surface-3);
+  color: var(--gold);
+}
+
+.category-bar-wrap.fade-left .tabs-scroll-arrow.left,
+.category-bar-wrap.fade-right .tabs-scroll-arrow.right {
+  opacity: 1;
+  pointer-events: auto;
+}
+
 .tabs-scroll {
   display: flex;
   align-items: center;
   gap: 6px;
   width: 100%;
-  padding: 4px 14px 10px;
+  padding: 0 2px;
   overflow-x: auto;
   overscroll-behavior-x: contain;
   scrollbar-width: none;
@@ -296,6 +375,14 @@ input:focus-visible {
 
 .tabs-scroll::-webkit-scrollbar {
   display: none;
+}
+
+.tab-group-sep {
+  width: 1px;
+  height: 16px;
+  background: var(--border-strong);
+  margin: 0 3px;
+  flex-shrink: 0;
 }
 
 .tab-btn {
@@ -1321,15 +1408,34 @@ input:focus-visible {
     display: none;
   }
 
+  .category-nav-row {
+    padding: 4px 22px 11px;
+    gap: 10px;
+  }
+
+  .cat-menu-btn {
+    height: 34px;
+    padding: 0 12px;
+    font-size: 12.5px;
+  }
+
+  .cat-menu-label {
+    display: inline;
+  }
+
+  .tabs-scroll-arrow {
+    display: inline-flex;
+  }
+
   .tabs-scroll {
-    padding: 4px 22px 12px;
-    gap: 8px;
+    padding: 0 6px;
+    gap: 7px;
   }
 
   .tab-btn {
     height: 34px;
-    padding: 0 14px;
-    font-size: 13px;
+    padding: 0 13px;
+    font-size: 12.5px;
   }
 
   .workspace {
@@ -1440,8 +1546,9 @@ input:focus-visible {
   .header-main {
     padding: 8px 10px 4px;
   }
-  .tabs-scroll {
-    padding: 4px 10px 8px;
+  .category-nav-row {
+    padding: 4px 8px 8px;
+    gap: 6px;
   }
   .app-title {
     font-size: 14px;
@@ -1453,3 +1560,216 @@ input:focus-visible {
     font-size: 15px;
   }
 }
+
+/* ==========================================================================
+   Grouped Category Directory Modal / Sheet (17 Categories)
+   ========================================================================== */
+
+.cat-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 105;
+  background: rgba(5, 7, 10, 0.74);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 0;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--transition-fast);
+}
+
+.cat-modal.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.cat-dialog {
+  width: 100%;
+  max-width: 720px;
+  max-height: min(84dvh, 680px);
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: 20px 20px 0 0;
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+  transform: translateY(20px);
+  transition: transform var(--transition-med);
+}
+
+.cat-modal.open .cat-dialog {
+  transform: translateY(0);
+}
+
+.cat-dialog-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px 12px;
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+.cat-dialog-title {
+  margin: 0;
+  font-size: 15.5px;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: var(--text);
+}
+
+.cat-dialog-sub {
+  margin: 2px 0 0;
+  font-size: 11.5px;
+  color: var(--text-muted);
+}
+
+.cat-dialog-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 14px 16px calc(20px + var(--safe-bottom));
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+.cat-group-title {
+  margin: 0 0 8px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+}
+
+.cat-group-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px;
+}
+
+.cat-card-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 9px 10px;
+  border-radius: var(--radius-sm);
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid var(--border);
+  text-align: left;
+  transition: all var(--transition-fast);
+}
+
+.cat-card-btn:hover {
+  background: var(--surface-2);
+  border-color: var(--border-strong);
+}
+
+.cat-card-btn.active {
+  background: var(--gold-soft);
+  border-color: var(--gold-border);
+}
+
+.cat-card-name {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cat-card-btn.active .cat-card-name {
+  color: var(--gold);
+}
+
+.cat-card-meta {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--text-muted);
+}
+
+.cat-card-opt {
+  display: none;
+  color: var(--optimal);
+  font-weight: 600;
+}
+
+@media (min-width: 720px) {
+  .cat-modal {
+    align-items: center;
+    padding: 20px;
+  }
+  .cat-dialog {
+    border-radius: var(--radius-lg);
+    transform: translateY(-8px) scale(0.985);
+  }
+  .cat-modal.open .cat-dialog {
+    transform: translateY(0) scale(1);
+  }
+  .cat-dialog-body {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px 20px;
+    padding: 16px 20px 20px;
+  }
+  .cat-group-grid {
+    grid-template-columns: 1fr;
+  }
+  .cat-card-btn {
+    padding: 10px 12px;
+    gap: 8px;
+  }
+  .cat-card-name {
+    font-size: 13px;
+  }
+  .cat-card-opt {
+    display: inline;
+  }
+}
+
+/* Search Modal: Category Quick-Jump Row */
+.search-section-label {
+  padding: 6px 10px 4px;
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+}
+
+.search-cat-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 4px 10px 10px;
+}
+
+.search-cat-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-2);
+  border: 1px solid var(--border-strong);
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 600;
+  transition: all var(--transition-fast);
+}
+
+.search-cat-pill:hover {
+  border-color: var(--gold-border);
+  color: var(--gold);
+}
+

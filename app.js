@@ -119,6 +119,17 @@
     rankingTitle: document.getElementById("rankingTitle"),
     rankingList: document.getElementById("rankingList"),
 
+    // Category directory & scroll arrows
+    appSubtitle: document.getElementById("appSubtitle"),
+    openCatMenuBtn: document.getElementById("openCatMenuBtn"),
+    catMenuCount: document.getElementById("catMenuCount"),
+    tabsLeftBtn: document.getElementById("tabsLeftBtn"),
+    tabsRightBtn: document.getElementById("tabsRightBtn"),
+    catMenuModal: document.getElementById("catMenuModal"),
+    closeCatMenuBtn: document.getElementById("closeCatMenuBtn"),
+    catMenuBody: document.getElementById("catMenuBody"),
+    catMenuSub: document.getElementById("catMenuSub"),
+
     // Search modal
     openSearchBtn: document.getElementById("openSearchBtn"),
     searchModal: document.getElementById("searchModal"),
@@ -128,21 +139,35 @@
   };
 
   const ctx = dom.canvas.getContext("2d");
+  const GROUPS = window.CATEGORY_GROUPS || [{ id: "all", label: "Catégories", keys: CAT_KEYS }];
 
-  // Precompute global search index across all 119 entries
+  // Precompute global search index across all categories & entries (with spelling aliases)
   const ALL_BRANDS_INDEX = [];
+  const ALL_CATS_INDEX = [];
   CAT_KEYS.forEach(catKey => {
     const cat = DATA[catKey];
+    ALL_CATS_INDEX.push({
+      catKey,
+      label: cat.label,
+      count: cat.items.length,
+      searchBlob: normalizeStr(`${cat.label} ${cat.shortLabel || ""} ${catKey}`)
+    });
     cat.items.forEach((item, idx) => {
       ALL_BRANDS_INDEX.push({
         catKey,
         catLabel: cat.label,
         idx,
         item,
-        searchBlob: normalizeStr(`${item.marque} ${item.origin} ${item.detail} ${cat.label}`)
+        searchBlob: normalizeStr(`${item.marque} ${item.aliases || ""} ${item.origin} ${item.detail} ${cat.label}`)
       });
     });
   });
+
+  // Update dynamic totals in header & category menu
+  const totalSummary = `${CAT_KEYS.length} catégories · ${ALL_BRANDS_INDEX.length} marques`;
+  if (dom.appSubtitle) dom.appSubtitle.textContent = `Audit Prix / Qualité & Frontière d'Efficience · ${totalSummary}`;
+  if (dom.catMenuCount) dom.catMenuCount.textContent = String(CAT_KEYS.length);
+  if (dom.catMenuSub) dom.catMenuSub.textContent = `${CAT_KEYS.length} catégories · ${ALL_BRANDS_INDEX.length} évaluations d'experts`;
 
   // Precompute per-category min/max prices for crisp log scaling
   const CAT_BOUNDS = {};
@@ -153,7 +178,7 @@
     CAT_BOUNDS[catKey] = {
       linMin: 0,
       linMax: DATA[catKey].maxX,
-      logMin: Math.max(6, minP * 0.78),
+      logMin: Math.max(3.5, minP * 0.78),
       logMax: Math.max(maxP * 1.14, DATA[catKey].maxX * 1.04)
     };
   });
@@ -490,9 +515,9 @@
   }
 
   function computeNiceLinearTicks(minVal, maxVal, maxCount) {
-    const range = Math.max(10, maxVal - minVal);
+    const range = Math.max(4, maxVal - minVal);
     const rawStep = range / Math.max(2, maxCount);
-    const niceSteps = [5, 10, 20, 25, 50, 100, 150, 200, 250, 300, 500, 1000];
+    const niceSteps = [2, 5, 10, 20, 25, 50, 100, 150, 200, 250, 300, 500, 1000];
     const step = niceSteps.find(s => s >= rawStep) || 500;
     const first = Math.ceil(Math.max(0, minVal) / step) * step;
     const ticks = [];
@@ -503,7 +528,7 @@
   }
 
   function computeLogTicks(m) {
-    const candidates = [10, 15, 20, 30, 40, 50, 75, 100, 125, 150, 200, 250, 300, 400, 500, 750, 1000, 1500, 2000];
+    const candidates = [5, 7, 10, 12, 15, 20, 25, 30, 40, 50, 75, 100, 125, 150, 200, 250, 300, 400, 500, 750, 1000, 1500, 2000, 2500];
     const minSpacing = m.isMobile ? 44 : 56;
     const ticks = [];
     let lastPx = -Infinity;
@@ -1080,17 +1105,84 @@
 
   function renderCategoryTabs() {
     dom.categoryTabs.innerHTML = "";
-    CAT_KEYS.forEach(key => {
-      const cat = DATA[key];
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "tab-btn" + (key === STATE.cat ? " active" : "");
-      btn.dataset.cat = key;
-      btn.innerHTML = `<span>${cat.label}</span><span class="tab-count">${cat.items.length}</span>`;
-      btn.addEventListener("click", () => switchCategory(key));
-      dom.categoryTabs.appendChild(btn);
+    GROUPS.forEach((group, gIdx) => {
+      if (gIdx > 0) {
+        const sep = document.createElement("span");
+        sep.className = "tab-group-sep";
+        sep.setAttribute("aria-hidden", "true");
+        dom.categoryTabs.appendChild(sep);
+      }
+      group.keys.forEach(key => {
+        const cat = DATA[key];
+        if (!cat) return;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "tab-btn" + (key === STATE.cat ? " active" : "");
+        btn.dataset.cat = key;
+        btn.innerHTML = `<span>${cat.shortLabel || cat.label}</span><span class="tab-count">${cat.items.length}</span>`;
+        btn.title = `${cat.label} (${cat.items.length} marques)`;
+        btn.addEventListener("click", () => switchCategory(key));
+        dom.categoryTabs.appendChild(btn);
+      });
     });
     updateTabsFade();
+  }
+
+  function renderCategoryMenu() {
+    if (!dom.catMenuBody) return;
+    dom.catMenuBody.innerHTML = "";
+
+    GROUPS.forEach(group => {
+      const section = document.createElement("section");
+      section.className = "cat-group-section";
+
+      const title = document.createElement("h3");
+      title.className = "cat-group-title";
+      title.textContent = group.label;
+      section.appendChild(title);
+
+      const grid = document.createElement("div");
+      grid.className = "cat-group-grid";
+
+      group.keys.forEach(key => {
+        const cat = DATA[key];
+        if (!cat) return;
+        const optCount = cat.items.filter(i => i.statut === "optimal").length;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "cat-card-btn" + (key === STATE.cat ? " active" : "");
+        btn.innerHTML = `
+          <span class="cat-card-name">${escapeHtml(cat.label)}</span>
+          <span class="cat-card-meta">
+            <span class="cat-card-opt" title="${optCount} marques optimales">★${optCount}</span>
+            <span>${cat.items.length}</span>
+          </span>
+        `;
+        btn.addEventListener("click", () => {
+          closeCatMenu();
+          switchCategory(key);
+        });
+        grid.appendChild(btn);
+      });
+
+      section.appendChild(grid);
+      dom.catMenuBody.appendChild(section);
+    });
+  }
+
+  function openCatMenu() {
+    if (!dom.catMenuModal) return;
+    renderCategoryMenu();
+    dom.catMenuModal.classList.add("open");
+    dom.catMenuModal.setAttribute("aria-hidden", "false");
+    dom.openCatMenuBtn.setAttribute("aria-expanded", "true");
+  }
+
+  function closeCatMenu() {
+    if (!dom.catMenuModal) return;
+    dom.catMenuModal.classList.remove("open");
+    dom.catMenuModal.setAttribute("aria-hidden", "true");
+    dom.openCatMenuBtn.setAttribute("aria-expanded", "false");
   }
 
   function scrollActiveTabIntoView() {
@@ -1703,13 +1795,14 @@
   });
 
   // =========================================================================
-  // Global Search Modal (All 8 Categories)
+  // Global Search Modal (All 17 Categories & 263 Brands)
   // =========================================================================
 
   let searchActiveIndex = 0;
   let currentSearchMatches = [];
 
   function openSearch() {
+    closeCatMenu();
     dom.searchModal.classList.add("open");
     dom.searchModal.setAttribute("aria-hidden", "false");
     dom.searchInput.value = "";
@@ -1728,28 +1821,71 @@
     const q = normalizeStr(query.trim());
     const tokens = q ? q.split(/\s+/).filter(Boolean) : [];
 
+    const matchedCats = tokens.length
+      ? ALL_CATS_INDEX.filter(c => tokens.every(t => c.searchBlob.includes(t)))
+      : [];
+
     let matches;
     if (!tokens.length) {
-      // Show curated top optimal brands across categories when empty
-      matches = ALL_BRANDS_INDEX.filter(entry => entry.item.statut === "optimal").slice(0, 14);
+      // Show curated optimal highlights across different categories when empty
+      const seenCats = new Set();
+      matches = [];
+      for (const entry of ALL_BRANDS_INDEX) {
+        if (entry.item.statut === "optimal" && !seenCats.has(entry.catKey)) {
+          seenCats.add(entry.catKey);
+          matches.push(entry);
+        }
+      }
     } else {
       matches = ALL_BRANDS_INDEX.filter(entry =>
         tokens.every(t => entry.searchBlob.includes(t))
       ).sort((a, b) => {
-        const aStarts = normalizeStr(a.item.marque).startsWith(tokens[0]) ? 0 : 1;
-        const bStarts = normalizeStr(b.item.marque).startsWith(tokens[0]) ? 0 : 1;
+        const aName = normalizeStr(a.item.marque + " " + (a.item.aliases || ""));
+        const bName = normalizeStr(b.item.marque + " " + (b.item.aliases || ""));
+        const aStarts = aName.startsWith(tokens[0]) ? 0 : 1;
+        const bStarts = bName.startsWith(tokens[0]) ? 0 : 1;
         if (aStarts !== bStarts) return aStarts - bStarts;
         return b.item.qualite - a.item.qualite;
-      }).slice(0, 30);
+      }).slice(0, 35);
     }
 
     currentSearchMatches = matches;
     searchActiveIndex = Math.min(searchActiveIndex, Math.max(0, matches.length - 1));
     dom.searchResults.innerHTML = "";
 
-    if (!matches.length) {
-      dom.searchResults.innerHTML = `<div class="search-empty">Aucune marque ou matière trouvée pour « ${escapeHtml(query)} ».</div>`;
+    if (matchedCats.length) {
+      const lbl = document.createElement("div");
+      lbl.className = "search-section-label";
+      lbl.textContent = "Catégories";
+      dom.searchResults.appendChild(lbl);
+
+      const pillsWrap = document.createElement("div");
+      pillsWrap.className = "search-cat-pills";
+      matchedCats.forEach(c => {
+        const pill = document.createElement("button");
+        pill.type = "button";
+        pill.className = "search-cat-pill";
+        pill.innerHTML = `<span>${escapeHtml(c.label)}</span><span class="tab-count">${c.count}</span>`;
+        pill.addEventListener("click", () => {
+          closeSearch();
+          setMobileView("chart");
+          switchCategory(c.catKey);
+        });
+        pillsWrap.appendChild(pill);
+      });
+      dom.searchResults.appendChild(pillsWrap);
+    }
+
+    if (!matches.length && !matchedCats.length) {
+      dom.searchResults.innerHTML = `<div class="search-empty">Aucune marque, catégorie ou matière trouvée pour « ${escapeHtml(query)} ».</div>`;
       return;
+    }
+
+    if (matches.length) {
+      const lbl = document.createElement("div");
+      lbl.className = "search-section-label";
+      lbl.textContent = tokens.length ? `Marques (${matches.length})` : "Sélection Frontière Optimale";
+      dom.searchResults.appendChild(lbl);
     }
 
     matches.forEach((entry, i) => {
@@ -1786,6 +1922,30 @@
   dom.searchModal.addEventListener("click", e => {
     if (e.target === dom.searchModal) closeSearch();
   });
+
+  // Grouped Category Directory Modal & Desktop Scroll Arrows
+  if (dom.openCatMenuBtn) {
+    dom.openCatMenuBtn.addEventListener("click", () => {
+      if (dom.catMenuModal.classList.contains("open")) closeCatMenu();
+      else openCatMenu();
+    });
+  }
+  if (dom.closeCatMenuBtn) dom.closeCatMenuBtn.addEventListener("click", closeCatMenu);
+  if (dom.catMenuModal) {
+    dom.catMenuModal.addEventListener("click", e => {
+      if (e.target === dom.catMenuModal) closeCatMenu();
+    });
+  }
+  if (dom.tabsLeftBtn) {
+    dom.tabsLeftBtn.addEventListener("click", () => {
+      dom.categoryTabs.scrollBy({ left: -260, behavior: "smooth" });
+    });
+  }
+  if (dom.tabsRightBtn) {
+    dom.tabsRightBtn.addEventListener("click", () => {
+      dom.categoryTabs.scrollBy({ left: 260, behavior: "smooth" });
+    });
+  }
 
   dom.searchInput.addEventListener("input", e => {
     searchActiveIndex = 0;
@@ -1862,6 +2022,7 @@
 
   window.addEventListener("keydown", e => {
     const isSearchOpen = dom.searchModal.classList.contains("open");
+    const isCatOpen = dom.catMenuModal && dom.catMenuModal.classList.contains("open");
 
     if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
       e.preventDefault();
@@ -1875,11 +2036,19 @@
       return;
     }
 
+    if (isCatOpen) {
+      if (e.key === "Escape") closeCatMenu();
+      return;
+    }
+
     if (e.target && (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA")) return;
 
     if (e.key === "/") {
       e.preventDefault();
       openSearch();
+    } else if (e.key.toLowerCase() === "g") {
+      e.preventDefault();
+      openCatMenu();
     } else if (e.key === "ArrowRight") {
       e.preventDefault();
       stepSelection(1);

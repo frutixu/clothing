@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#0b0d11" />
   <title>Comparateur Sartorial — Audit Prix / Qualité &amp; Frontière d'Efficience</title>
-  <meta name="description" content="Comparateur interactif Prix / Qualité et frontière d'efficience sur 119 marques de vêtements et accessoires (cachemire, mérinos, t-shirts, chemises, jeans, pantalons, lunettes, valises)." />
-  <meta property="og:title" content="Comparateur Sartorial — Audit Prix / Qualité" />
-  <meta property="og:description" content="Explorez la frontière d'efficience de 119 marques dans 8 catégories : cachemire, mérinos, t-shirts, chemises, jeans, pantalons, lunettes et valises." />
+  <meta name="description" content="Comparateur interactif Prix / Qualité et frontière d'efficience sur 263 marques et 17 catégories : cachemire, mérinos, chemises, polos, t-shirts, costumes, pantalons, jeans, shorts de sport, cabans, trenchs, chaussures habillées, sneakers, chaussettes, écharpes, lunettes et valises." />
+  <meta property="og:title" content="Comparateur Sartorial — Audit Prix / Qualité (17 catégories)" />
+  <meta property="og:description" content="Explorez la frontière d'efficience de 263 évaluations de marques dans 17 catégories du vestiaire masculin." />
   <meta property="og:type" content="website" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b0d11'/%3E%3Cpath d='M7 23 C12 20 15 13 25 9' fill='none' stroke='%2310b981' stroke-width='2.6' stroke-linecap='round' stroke-dasharray='3.5 2.5'/%3E%3Ccircle cx='12' cy='18' r='2.8' fill='%2310b981'/%3E%3Ccircle cx='24' cy='9.5' r='3.2' fill='%23f5c542'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -30,12 +30,12 @@
           </div>
           <div class="brand-titles">
             <h1 class="app-title">Comparateur Sartorial</h1>
-            <p class="app-subtitle">Audit Prix / Qualité &amp; Frontière d'Efficience · 119 marques</p>
+            <p class="app-subtitle" id="appSubtitle">Audit Prix / Qualité &amp; Frontière d'Efficience · 17 catégories · 263 marques</p>
           </div>
         </div>
 
         <div class="header-actions">
-          <button type="button" class="search-trigger" id="openSearchBtn" aria-label="Rechercher une marque dans toutes les catégories">
+          <button type="button" class="search-trigger" id="openSearchBtn" aria-label="Rechercher une marque ou une catégorie">
             <span style="display:inline-flex;align-items:center;gap:7px;">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <circle cx="11" cy="11" r="7.5" />
@@ -53,8 +53,27 @@
         </div>
       </div>
 
-      <div class="category-bar-wrap" id="categoryBarWrap">
-        <nav class="tabs-scroll" id="categoryTabs" aria-label="Catégories de vêtements"></nav>
+      <div class="category-nav-row">
+        <button type="button" class="cat-menu-btn" id="openCatMenuBtn" aria-haspopup="dialog" aria-expanded="false" title="Afficher toutes les catégories par famille (G)">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="3" width="7" height="7" rx="1.5" />
+            <rect x="14" y="3" width="7" height="7" rx="1.5" />
+            <rect x="3" y="14" width="7" height="7" rx="1.5" />
+            <rect x="14" y="14" width="7" height="7" rx="1.5" />
+          </svg>
+          <span class="cat-menu-label">Catégories</span>
+          <span class="cat-menu-count" id="catMenuCount">17</span>
+        </button>
+
+        <div class="category-bar-wrap" id="categoryBarWrap">
+          <button type="button" class="tabs-scroll-arrow left" id="tabsLeftBtn" aria-label="Défiler les catégories vers la gauche" tabindex="-1">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+          </button>
+          <nav class="tabs-scroll" id="categoryTabs" aria-label="Catégories de vêtements"></nav>
+          <button type="button" class="tabs-scroll-arrow right" id="tabsRightBtn" aria-label="Défiler les catégories vers la droite" tabindex="-1">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+          </button>
+        </div>
       </div>
     </header>
 
@@ -247,11 +266,25 @@
           <circle cx="11" cy="11" r="7.5" />
           <path d="M20 20l-3.6-3.6" />
         </svg>
-        <label id="searchModalLabel" for="searchInput" class="sr-only">Rechercher une marque ou une matière</label>
-        <input type="text" class="search-input" id="searchInput" placeholder="Ex : Asket, Uniqlo, Hast, Écosse, Selvedge…" autocomplete="off" spellcheck="false" />
+        <label id="searchModalLabel" for="searchInput" class="sr-only">Rechercher une marque, une catégorie ou une matière</label>
+        <input type="text" class="search-input" id="searchInput" placeholder="Marque, catégorie ou matière (Weston, Gambler, Caban, Goodyear…)" autocomplete="off" spellcheck="false" />
         <button type="button" class="search-close-btn" id="closeSearchBtn">Esc</button>
       </div>
       <div class="search-results" id="searchResults"></div>
+    </div>
+  </div>
+
+  <!-- Grouped Category Directory Modal / Sheet (17 categories) -->
+  <div class="cat-modal" id="catMenuModal" role="dialog" aria-modal="true" aria-labelledby="catMenuTitle" aria-hidden="true">
+    <div class="cat-dialog">
+      <div class="cat-dialog-header">
+        <div>
+          <h2 class="cat-dialog-title" id="catMenuTitle">Toutes les catégories</h2>
+          <p class="cat-dialog-sub" id="catMenuSub">17 catégories · 263 évaluations d'experts</p>
+        </div>
+        <button type="button" class="search-close-btn" id="closeCatMenuBtn">Esc</button>
+      </div>
+      <div class="cat-dialog-body" id="catMenuBody"></div>
     </div>
   </div>
 
