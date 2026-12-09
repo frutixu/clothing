@@ -1,13 +1,13 @@
 /* ==========================================================================
-   Audit Expert Prix / Qualité & Frontière d'Efficience — Base de données v3.2
-   19 catégories • 303 évaluations de marques
+   Audit Expert Prix / Qualité & Frontière d'Efficience — Base de données v3.3
+   20 catégories • 323 évaluations de marques
    ========================================================================== */
 
 window.CATEGORY_GROUPS = [
   {
     id: "hauts",
     label: "Hauts & Mailles",
-    keys: ["cachemire", "merinos", "chemises", "polos", "tshirts"]
+    keys: ["cachemire", "merinos", "cardigans_merinos", "chemises", "polos", "tshirts"]
   },
   {
     id: "tailoring",
@@ -66,6 +66,35 @@ window.COMPARATOR_DATA = {
       { marque: "Saint James", prix: 165, qualite: 9, origin: "Normandie (FR) • Serré", statut: "optimal", detail: "Plébiscité r/AchatPourLaVie (durée >15 ans) : tricotage serré remaillé quasi increvable." },
       { marque: "Le Minor", prix: 185, qualite: 9, origin: "Bretagne (FR) • Guidel", statut: "optimal", detail: "Manufacture historique indépendante : poids de laine et densité mécanique au sommet du pull marin/mérinos." },
       { marque: "John Smedley", prix: 265, qualite: 10, origin: "Angleterre • Jauge 30GG", statut: "optimal", detail: "Plafond mondial de la maille fine : mérinos néo-zélandais extra-long, remaillage main à Lea Mills." }
+    ]
+  },
+
+  cardigans_merinos: {
+    label: "Cardigans mérinos lourd",
+    shortLabel: "Cardigans",
+    group: "hauts",
+    maxX: 1050,
+    items: [
+      { marque: "Uniqlo", prix: 50, qualite: 4, origin: "Asie • Maille fine / mélanges", statut: "overpriced", detail: "Sur le gros cardigan, Uniqlo recourt souvent aux mélanges acrylique/nylon (« Souffle Yarn ») ou à un mérinos léger qui poche vite aux coudes et boutonnières." },
+      { marque: "Massimo Dutti", prix: 99, qualite: 4, origin: "Inditex • Maille moyenne + poly", statut: "overpriced", detail: "Présentation soignée en boutique, mais grammage modeste, mélanges synthétiques fréquents et bords-côtes qui se détendent en une saison." },
+      { marque: "COS", prix: 125, qualite: 6, origin: "Groupe H&M • Mérinos RWS dense", statut: "optimal", detail: "Optimum entrée de gamme en grosse maille : côtes anglaises épaisses 100 % mérinos bouilli/dense et belle tenue architecturale sous 130 €." },
+      { marque: "Charles Tyrwhitt", prix: 139, qualite: 6, origin: "Asie • Mérinos col châle", statut: "standard", detail: "Point d'entrée pragmatique pour un gros col châle 100 % laine (surtout en promo), mais fil moins nerveux et boutons synthétiques simples." },
+      { marque: "Octobre", prix: 155, qualite: 6, origin: "Europe • Grosse maille mérinos", statut: "standard", detail: "Belles palettes hivernales et coupes casual faciles, mais poids de fil inférieur à Hast ou Nitto et vigilance sur les références mélangées." },
+      { marque: "Hast", prix: 165, qualite: 8, origin: "Europe • Mérinos IT ~850 g", statut: "optimal", detail: "Optimum rapport poids/prix (col châle & côtes anglaises) : ~850 g de laine mérinos italienne dense, bords-côtes nerveux et zéro marge intermédiaire." },
+      { marque: "Balibaris", prix: 195, qualite: 5, origin: "Europe/Asie • Maille moyenne", statut: "overpriced", detail: "Tarif proche d'un tricotage français (Nitto) ou d'un Spier & Mackay 4 fils pour un grammage nettement plus léger et une forte prime enseigne." },
+      { marque: "Spier & Mackay", prix: 205, qualite: 8, origin: "Chine • Mérinos australien 4 fils", statut: "standard", detail: "Culte Reddit / Dappered (Chunky Shawl Collar) : 4 fils de mérinos australien épais, double col châle enveloppant et boutons corne (prévoir frais d'import hors Amérique du Nord)." },
+      { marque: "Nitto Knitwear", prix: 220, qualite: 9, origin: "Clamart (FR) • Mérinos foulonné", statut: "optimal", detail: "Pépite française (Verygoodlord, atelier familial depuis 1972) : cardigan Youri en grosse maille mérinos tricotée, lavée et foulonnée aux portes de Paris ; tenue exemplaire sur 10+ ans." },
+      { marque: "Le Minor", prix: 235, qualite: 9, origin: "Bretagne (FR) • Guidel, serré", statut: "optimal", detail: "Manufacture bretonne historique (1922) : tricotage mécanique ultra-serré 100 % laine lourde, remaillage irréprochable, chaleur et longévité de type BIFL." },
+      { marque: "BonneGueule", prix: 255, qualite: 8, origin: "Italie/UE • Mérinos extrafin", statut: "standard", detail: "Très belles filatures italiennes (Zegna Baruffa / Tollegno), montage fully-fashioned propre et boutons corne, mais tarif monté face à Nitto ou Le Minor." },
+      { marque: "Asket", prix: 300, qualite: 8, origin: "Europe • Mérinos NATIVA lourd", statut: "standard", detail: "Merino Zip Cardigan très dense (traçabilité totale, 15 tailles avec longueurs ajustables et zip double curseur), mais tarif à 300 € moins compétitif qu'avant." },
+      { marque: "Gran Sasso", prix: 330, qualite: 9, origin: "Italie (Abruzzes) • Jauge 5 / Geelong", statut: "standard", detail: "Grand spécialiste italien (1952) : grosse jauge 5 en mérinos / Super Geelong tricotée dans les Abruzzes, finitions impeccables et excellente tenue dans le temps." },
+      { marque: "William Lockie (Windsor)", prix: 350, qualite: 10, origin: "Écosse (Hawick) • Geelong 4 fils", statut: "optimal", aliases: "Lockie", detail: "Étalon-or BIFL (Styleforum / Permanent Style) : 4 fils de Geelong (mérinos d'agneau) lavé à l'eau douce de Hawick, zéro boulochage durable, 15-20 ans d'usage." },
+      { marque: "Polo Ralph Lauren", prix: 360, qualite: 6, origin: "Asie • Grosse maille col châle", statut: "overpriced", aliases: "Ralph Lauren", detail: "Coupes Ivy réussies et beaux torsadés, mais confection asiatique et laine cardée plus boulochante facturée au prix d'un William Lockie écossais." },
+      { marque: "Roberto Collina", prix: 390, qualite: 9, origin: "Italie (Bologne) • Jauge 5 mérinos", statut: "standard", detail: "Grand tricoteur bolonais (fournisseur du luxe) : points texturés créatifs et fils mérinos italiens superbes, tarif légèrement au-dessus de Gran Sasso." },
+      { marque: "Zanone (Chioto)", prix: 475, qualite: 9, origin: "Italie (Slowear) • Jauge 5 mérinos", statut: "standard", aliases: "Slowear Chioto", detail: "Icône absolue du cardigan col montant jauge 5 : maille mérinos vierge ultra-nerveuse qui ne se déforme jamais et remplace une veste en ville (prix neuf élevé)." },
+      { marque: "Inis Meáin", prix: 585, qualite: 10, origin: "Irlande (Aran) • Mérinos jauge 5", statut: "standard", aliases: "Inis Meain", detail: "Artisanat insulaire d'exception (Pub Cardigan / Aran) : mérinos italien filé sur mesure, points Aran historiques et boutons corne/bois, tarif très exclusif." },
+      { marque: "Drake's", prix: 695, qualite: 9, origin: "Écosse (Hawick) • Lambswool 4 fils", statut: "overpriced", aliases: "Drakes", detail: "Proportions du col châle et coloris superbes, mais tricoté à Hawick sur une base très proche de William Lockie facturée presque le double pour la griffe." },
+      { marque: "Colhay's", prix: 980, qualite: 10, origin: "Écosse • 6 fils / Jauge 3 (~1,2 kg)", statut: "overpriced", aliases: "Colhays", detail: "Monstre absolu du col châle (Permanent Style / BonneGueule) : 1,2 kg de mérinos d'agneau Todd & Duncan 6 fils et corne italienne, mais tarif proche de 1 000 € hors frontière rationnelle." }
     ]
   },
 
